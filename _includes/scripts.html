@@ -1,4 +1,7 @@
 <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
+{% if page.url == '/' %}
+<script src="{{ '/assets/js/butterfly.js' | relative_url }}" defer></script>
+{% endif %}
 
 {% include analytics.html %}
 {% include fetch_google_scholar_stats.html %}

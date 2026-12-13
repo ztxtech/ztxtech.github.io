@@ -1,4 +1,4 @@
-# 🧑‍🏫 Mentor Roles
+<h2 id="-mentor-roles"><span id="&#8205;-mentor-roles"></span>Mentoring</h2>
 
 | Name        | Mentorship Year | Previous Institution                                                                  | Graduation Destination                              |
 | ----------- | --------------- | ------------------------------------------------------------------------------------- | --------------------------------------------------- |
@@ -7,7 +7,7 @@
 | Mengyu Yang | 2024            | [University of Electronic Science and Technology of China](https://www.uestc.edu.cn/) | -                                                   |
 | Duozi Lin   | 2024            | [University of Electronic Science and Technology of China](https://www.uestc.edu.cn/) | [Zhejiang University](https://www.zju.edu.cn/)      |
 
-# 🤝 My collaborator
+<h2 id="-my-collaborator">Collaborators</h2>
 
 | Name                                                                | Institution                                                                                    |
 | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |

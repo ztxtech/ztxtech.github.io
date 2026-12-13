@@ -1,22 +1,12 @@
-# main links links
 main:
-  - title: "About Me"
+  - title: "About"
     url: "/#-hello-im-tianxiang"
 
-  - title: "Educations"
-    url: "/#-educations"
-
-  - title: "Internships"
-    url: "/#-internships"
-
-  - title: "Publications"
+  - title: "Research"
     url: "/#-publications"
 
-  - title: "Open Sources"
+  - title: "Experience"
+    url: "/#-internships"
+
+  - title: "Projects"
     url: "/#open-sources-project"
-
-  - title: "Mentor Roles"
-    url: "/#-mentor-roles"
-
-  - title: "Collaborators"
-    url: "/#-my-collaborator"

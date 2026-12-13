@@ -6,8 +6,13 @@
 <meta name="MobileOptimized" content="320">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<link rel="preload" href="{{ '/assets/fonts/Outfit-Latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <script>
-  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+  try {
+    if (localStorage.getItem("ztxtech-theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  } catch {}
 </script>
 
 <!-- For all browsers -->

@@ -4,58 +4,28 @@
   {% assign author = site.author %}
 {% endif %}
 
-<div itemscope itemtype="https://schema.org/Person" class="profile_box">
-  <div class="author__avatar">
-    <img
-      src="{{ author.avatar | relative_url }}"
-      alt="{{ author.name }}"
-      width="4928"
-      height="6560"
-      loading="eager"
-    >
-  </div>
-
-  <div class="author__content">
-    <h2 class="author__name">{{ author.name }}</h2>
-    {% if site.description %}
-    <p class="author__bio">{{ site.description }}</p>
+<aside itemscope itemtype="https://schema.org/Person" class="profile_box">
+  <meta itemprop="name" content="{{ author.name }}">
+  <picture class="portrait">
+    {% if author.avatar == 'images/photos/ztx.jpg' %}
+    <source type="image/webp" srcset="{{ '/images/photos/ztx-portrait.webp' | relative_url }}">
     {% endif %}
-    {% if author.location or author.employer %}
-    <p class="author__affiliation">
-      {{ author.employer }}{% if author.location %} &middot; {{ author.location }}{% endif %}
-    </p>
-    {% endif %}
-  </div>
-
-  <nav class="author__urls" aria-label="Profile links">
-    {% if author.uri %}
-    <a href="{{ author.uri }}" aria-label="Website">
-      {% include social-icon.html name="link" %}
-      <span class="author__label">Website</span>
-    </a>
-    {% endif %}
-    {% if author.email %}
-    <a href="mailto:{{ author.email }}" aria-label="Email">
-      {% include social-icon.html name="envelope" %}
-      <span class="author__label">Email</span>
-    </a>
-    {% endif %}
+    <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" width="4928" height="6560" fetchpriority="high">
+  </picture>
+  {% if author.location or author.employer %}
+  <p>{{ author.employer }}{% if author.location %} &middot; {{ author.location }}{% endif %}</p>
+  {% endif %}
+  {% if author.email %}
+  <a class="profile-email" href="mailto:{{ author.email }}" itemprop="email">
+    {% include social-icon.html name="envelope" %}
+    {{ author.email }}
+  </a>
+  {% endif %}
+  <nav class="author__urls glass" aria-label="Academic profiles and research code">
     {% if author.googlescholar %}
     <a href="{{ author.googlescholar }}" aria-label="Google Scholar">
       {% include social-icon.html name="googlescholar" %}
       <span class="author__label">Google Scholar</span>
-    </a>
-    {% endif %}
-    {% if author.github %}
-    <a href="https://github.com/{{ author.github }}" aria-label="GitHub">
-      {% include social-icon.html name="github" %}
-      <span class="author__label">GitHub</span>
-    </a>
-    {% endif %}
-    {% if author.orcid %}
-    <a href="{{ author.orcid }}" aria-label="ORCID">
-      {% include social-icon.html name="orcid" %}
-      <span class="author__label">ORCID</span>
     </a>
     {% endif %}
     {% if author.dblp %}
@@ -64,6 +34,32 @@
       <span class="author__label">DBLP</span>
     </a>
     {% endif %}
+    {% if author.orcid %}
+    <a href="{{ author.orcid }}" aria-label="ORCID">
+      {% include social-icon.html name="orcid" %}
+      <span class="author__label">ORCID</span>
+    </a>
+    {% endif %}
+    {% if author.researchgate %}
+    <a href="{{ author.researchgate }}" aria-label="ResearchGate">
+      {% include social-icon.html name="researchgate" %}
+      <span class="author__label">ResearchGate</span>
+    </a>
+    {% endif %}
+    {% if author.github %}
+    <a href="https://github.com/{{ author.github }}" aria-label="GitHub">
+      {% include social-icon.html name="github" %}
+      <span class="author__label">GitHub</span>
+    </a>
+    {% endif %}
+    {% if author.uri %}
+    <a href="{{ author.uri }}" aria-label="Website">
+      {% include social-icon.html name="link" %}
+      <span class="author__label">Website</span>
+    </a>
+    {% endif %}
+  </nav>
+  <nav class="author__urls glass" aria-label="Social media">
     {% if author.linkedin %}
     <a href="https://www.linkedin.com/in/{{ author.linkedin }}" aria-label="LinkedIn">
       {% include social-icon.html name="linkedin" %}
@@ -82,12 +78,6 @@
       <span class="author__label">X</span>
     </a>
     {% endif %}
-    {% if author.researchgate %}
-    <a href="{{ author.researchgate }}" aria-label="ResearchGate">
-      {% include social-icon.html name="researchgate" %}
-      <span class="author__label">ResearchGate</span>
-    </a>
-    {% endif %}
     {% if author.instagram %}
     <a href="https://instagram.com/{{ author.instagram }}" aria-label="Instagram">
       {% include social-icon.html name="instagram" %}
@@ -101,4 +91,4 @@
     </a>
     {% endif %}
   </nav>
-</div>
+</aside>

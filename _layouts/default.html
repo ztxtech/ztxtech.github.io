@@ -9,19 +9,43 @@
     <a class="skip-link" href="#main">Skip to content</a>
     {% include masthead.html %}
 
-    <div id="main" role="main">
-      {% include sidebar.html %}
-    
-      <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
+    <main id="main">
+      {% unless page.url == '/' %}{% include sidebar.html %}{% endunless %}
+      <article class="page__content" itemscope itemtype="https://schema.org/CreativeWork">
         {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-        <div class="page__inner-wrap">
-          <section class="page__content" itemprop="text">
-            {{ content }}
-          </section>
-        </div>
+        <div itemprop="text">{{ content }}</div>
       </article>
-    </div>
-
+    </main>
+    {% if page.url == '/' %}
+    <canvas id="butterflies" aria-hidden="true"></canvas>
+    <button class="glass round" type="button" id="motion-toggle" aria-label="Pause animation" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="pause" d="M8 5v14m8-14v14"/>
+        <path class="play" d="m7 4 12 8-12 8Z"/>
+      </svg>
+    </button>
+    <a class="glass round" id="back-to-top" href="#-hello-im-tianxiang" aria-label="Back to top" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+    </a>
+    <dialog id="figure-view" aria-labelledby="figure-title">
+      <button class="glass round" type="button" aria-label="Close figure">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <img alt="">
+      <p id="figure-title"></p>
+    </dialog>
+    <footer class="landscape">
+      <img src="{{ '/images/photos/mountain-dawn.webp' | relative_url }}" width="2172" height="724" alt="" loading="lazy" decoding="async">
+      <div class="landscape__content">
+        <h2>{{ site.description }}</h2>
+        <div class="landscape__actions">
+          <a class="glass" href="mailto:{{ site.author.email }}">{% include social-icon.html name="envelope" %}Get in touch</a>
+          <a class="glass" href="https://github.com/{{ site.author.github }}">{% include social-icon.html name="github" %}GitHub</a>
+        </div>
+        <p>{{ site.author.name }} &nbsp;·&nbsp; @{{ site.author.github }}</p>
+      </div>
+    </footer>
+    {% endif %}
     {% include scripts.html %}
 
   </body>

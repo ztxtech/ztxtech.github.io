@@ -1,31 +1,17 @@
+<div class="reading-progress" aria-hidden="true"></div>
 <header class="masthead">
-  <div class="masthead__inner-wrap">
-    <a class="masthead__brand" href="{{ '/' | relative_url }}" aria-label="ztxtech home">
-      <img
-        src="{{ '/images/brand/ztxtech-logo.png' | relative_url }}"
-        alt="ztxtech"
-        width="150"
-        height="32"
-      >
-    </a>
-
-    <button
-      class="masthead__toggle"
-      type="button"
-      aria-controls="site-nav"
-      aria-expanded="false"
-      aria-label="Open navigation"
-    >
-      <svg class="lucide lucide-menu" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M4 6h16M4 12h16M4 18h16"></path>
-      </svg>
-    </button>
-
-    <nav id="site-nav" class="masthead__nav" aria-label="Primary navigation">
-      <a href="{{ '/' | relative_url }}">Homepage</a>
-      {% for link in site.data.navigation.main %}
-      <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
-      {% endfor %}
-    </nav>
-  </div>
+  <a class="masthead__brand" href="{{ '/#-hello-im-tianxiang' | relative_url }}" aria-label="ztxtech home">
+    <img src="{{ '/images/brand/ztxtech-logo.png' | relative_url }}" alt="" width="1210" height="254">
+    <canvas width="96" height="96" aria-hidden="true"></canvas>
+  </a>
+  <nav class="glass switcher" id="site-nav" aria-label="Primary navigation">
+    <span class="switcher__lens" aria-hidden="true"></span>
+    {% for link in site.data.navigation.main %}
+    <a href="{{ link.url | relative_url }}"{% if forloop.first %} aria-current="location"{% endif %}>{{ link.title }}</a>
+    {% endfor %}
+  </nav>
+  <button type="button" id="theme-toggle" class="glass round" aria-label="Dark mode" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M20.8 13.3A9 9 0 1 1 10.7 3.2a7 7 0 0 0 10.1 10.1Z"/></svg>
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+  </button>
 </header>
